@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: flake8-pylint
+  version: "0.2.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/f/flake8-pylint/flake8_pylint-${{ version }}.tar.gz
+  sha256: 7741f9a63b05768fc4c641c7f6389bc33c91f9ed9bfd59c01540bbb7acc180e3
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=2,<4
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - flake8
+    - pylint
+
+tests:
+  - python:
+      imports:
+        - flake8_pylint
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Flake8 plugin that runs PyLint.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/orsinium-labs/flake8-pylint
+
+extra:
+  recipe-maintainers:
+    - rxm7706
